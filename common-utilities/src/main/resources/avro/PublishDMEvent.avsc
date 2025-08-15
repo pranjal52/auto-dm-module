@@ -1,0 +1,38 @@
+{
+  "type": "record",
+  "name": "PublishDMEvent",
+  "namespace": "com.autodm.avro",
+  "fields": [
+    {
+      "name": "messageId",
+      "type": "string",
+      "doc": "Unique identifier for the message"
+    },
+    {
+      "name": "accountId",
+      "type": "string",
+      "doc": "Account ID sending the message"
+    },
+    {
+      "name": "recipientId",
+      "type": "string",
+      "doc": "Recipient ID receiving the message"
+    },
+    {
+      "name": "messageText",
+      "type": "string",
+      "doc": "Content of the message"
+    },
+    {
+      "name": "timestamp",
+      "type": "long",
+      "doc": "Timestamp when message was created (epoch milliseconds)"
+    },
+    {
+      "name": "retryCount",
+      "type": "int",
+      "default": 0,
+      "doc": "Number of retry attempts"
+    }
+  ]
+}

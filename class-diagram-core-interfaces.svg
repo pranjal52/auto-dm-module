@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .interface-box { fill: #e8f4f8; stroke: #2980b9; stroke-width: 2; }
+      .class-box { fill: #f0f8e8; stroke: #27ae60; stroke-width: 2; }
+      .interface-header { fill: #2980b9; color: white; font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; }
+      .class-header { fill: #27ae60; color: white; font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; }
+      .text { font-family: 'Courier New', monospace; font-size: 11px; fill: #333; }
+      .method { font-family: 'Courier New', monospace; font-size: 10px; fill: #c0392b; font-weight: bold; }
+      .field { font-family: 'Courier New', monospace; font-size: 10px; fill: #27ae60; }
+      .interface-text { font-family: Arial, sans-serif; font-size: 12px; fill: #8e44ad; font-style: italic; }
+      .arrow { stroke: #333; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .implements-arrow { stroke: #666; stroke-width: 1; stroke-dasharray: 5,5; fill: none; marker-end: url(#triangle); }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#333" />
+    </marker>
+    <marker id="triangle" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="none" stroke="#666" stroke-width="1" />
+    </marker>
+  </defs>
+  
+  <!-- Title -->
+  <text x="600" y="25" text-anchor="middle" class="interface-text" font-size="18" font-weight="bold">Auto DM System - Core Interface Design</text>
+  
+  <!-- DMWorker Interface -->
+  <g transform="translate(50, 50)">
+    <rect width="300" height="140" class="interface-box" rx="5"/>
+    <rect width="300" height="25" class="interface-header" rx="5"/>
+    <text x="150" y="18" text-anchor="middle" fill="white" font-family="Arial" font-size="12" font-weight="bold">&lt;&lt;interface&gt;&gt; DMWorker</text>
+    <line x1="0" y1="25" x2="300" y2="25" stroke="#2980b9" stroke-width="1"/>
+    
+    <text x="10" y="45" class="method">+ processMessage(PublishDMEvent): ProcessResult</text>
+    <text x="10" y="60" class="method">+ processBatch(List&lt;PublishDMEvent&gt;): BatchResult</text>
+    <text x="10" y="75" class="method">+ handleFailure(PublishDMEvent, Exception): void</text>
+    <text x="10" y="90" class="method">+ getWorkerStatus(): WorkerStatus</text>
+    <text x="10" y="105" class="method">+ shutdown(): void</text>
+    <text x="10" y="120" class="method">+ getMetrics(): WorkerMetrics</text>
+  </g>
+  
+  <!-- TokenManager Interface -->
+  <g transform="translate(450, 50)">
+    <rect width="320" height="140" class="interface-box" rx="5"/>
+    <rect width="320" height="25" class="interface-header" rx="5"/>
+    <text x="160" y="18" text-anchor="middle" fill="white" font-family="Arial" font-size="12" font-weight="bold">&lt;&lt;interface&gt;&gt; TokenManager</text>
+    <line x1="0" y1="25" x2="320" y2="25" stroke="#2980b9" stroke-width="1"/>
+    
+    <text x="10" y="45" class="method">+ getToken(String accountId): Optional&lt;String&gt;</text>
+    <text x="10" y="60" class="method">+ refreshToken(String accountId): boolean</text>
+    <text x="10" y="75" class="method">+ validateToken(String token): boolean</text>
+    <text x="10" y="90" class="method">+ markTokenExpired(String accountId): void</text>
+    <text x="10" y="105" class="method">+ getTokenMetadata(String): TokenMetadata</text>
+    <text x="10" y="120" class="method">+ clearCache(): void</text>
+  </g>
+  
+  <!-- RateLimiter Interface -->
+  <g transform="translate(50, 250)">
+    <rect width="300" height="140" class="interface-box" rx="5"/>
+    <rect width="300" height="25" class="interface-header" rx="5"/>
+    <text x="150" y="18" text-anchor="middle" fill="white" font-family="Arial" font-size="12" font-weight="bold">&lt;&lt;interface&gt;&gt; RateLimiter</text>
+    <line x1="0" y1="25" x2="300" y2="25" stroke="#2980b9" stroke-width="1"/>
+    
+    <text x="10" y="45" class="method">+ checkRateLimit(String): RateLimitResult</text>
+    <text x="10" y="60" class="method">+ consumeToken(String accountId): boolean</text>
+    <text x="10" y="75" class="method">+ getRemainingTokens(String): int</text>
+    <text x="10" y="90" class="method">+ resetBucket(String accountId): void</text>
+    <text x="10" y="105" class="method">+ getBucketStatus(String): RateBucket</text>
+    <text x="10" y="120" class="method">+ updateLimit(String, int): void</text>
+  </g>
+  
+  <!-- RetryEngine Interface -->
+  <g transform="translate(450, 250)">
+    <rect width="320" height="140" class="interface-box" rx="5"/>
+    <rect width="320" height="25" class="interface-header" rx="5"/>
+    <text x="160" y="18" text-anchor="middle" fill="white" font-family="Arial" font-size="12" font-weight="bold">&lt;&lt;interface&gt;&gt; RetryEngine</text>
+    <line x1="0" y1="25" x2="320" y2="25" stroke="#2980b9" stroke-width="1"/>
+    
+    <text x="10" y="45" class="method">+ scheduleRetry(PublishDMEvent, Exception): void</text>
+    <text x="10" y="60" class="method">+ shouldRetry(Exception, int attempt): boolean</text>
+    <text x="10" y="75" class="method">+ calculateBackoff(int attempt): Duration</text>
+    <text x="10" y="90" class="method">+ sendToDeadLetterQueue(PublishDMEvent): void</text>
+    <text x="10" y="105" class="method">+ getRetryMetrics(): RetryMetrics</text>
+    <text x="10" y="120" class="method">+ clearRetryQueue(): void</text>
+  </g>
+  
+  <!-- MetricsCollector Interface -->
+  <g transform="translate(50, 450)">
+    <rect width="300" height="140" class="interface-box" rx="5"/>
+    <rect width="300" height="25" class="interface-header" rx="5"/>
+    <text x="150" y="18" text-anchor="middle" fill="white" font-family="Arial" font-size="12" font-weight="bold">&lt;&lt;interface&gt;&gt; MetricsCollector</text>
+    <line x1="0" y1="25" x2="300" y2="25" stroke="#2980b9" stroke-width="1"/>
+    
+    <text x="10" y="45" class="method">+ recordMessageSent(String accountId): void</text>
+    <text x="10" y="60" class="method">+ recordMessageFailed(String, String): void</text>
+    <text x="10" y="75" class="method">+ recordRetryAttempt(String, int): void</text>
+    <text x="10" y="90" class="method">+ recordLatency(String, long): void</text>
+    <text x="10" y="105" class="method">+ recordRateLimitHit(String): void</text>
+    <text x="10" y="120" class="method">+ getMetricsSummary(): MetricsSummary</text>
+  </g>
+  
+  <!-- MessageStore Interface -->
+  <g transform="translate(450, 450)">
+    <rect width="320" height="140" class="interface-box" rx="5"/>
+    <rect width="320" height="25" class="interface-header" rx="5"/>
+    <text x="160" y="18" text-anchor="middle" fill="white" font-family="Arial" font-size="12" font-weight="bold">&lt;&lt;interface&gt;&gt; MessageStore</text>
+    <line x1="0" y1="25" x2="320" y2="25" stroke="#2980b9" stroke-width="1"/>
+    
+    <text x="10" y="45" class="method">+ saveMessage(Message message): void</text>
+    <text x="10" y="60" class="method">+ getMessage(String messageId): Optional&lt;Message&gt;</text>
+    <text x="10" y="75" class="method">+ updateMessageStatus(String, Status): void</text>
+    <text x="10" y="90" class="method">+ getMessagesByStatus(Status): List&lt;Message&gt;</text>
+    <text x="10" y="105" class="method">+ getMessagesByAccount(String): List&lt;Message&gt;</text>
+    <text x="10" y="120" class="method">+ deleteMessage(String messageId): void</text>
+  </g>
+  
+  <!-- DMWorkerImpl Implementation -->
+  <g transform="translate(850, 120)">
+    <rect width="280" height="200" class="class-box" rx="5"/>
+    <rect width="280" height="25" class="class-header" rx="5"/>
+    <text x="140" y="18" text-anchor="middle" fill="white" font-family="Arial" font-size="12" font-weight="bold">DMWorkerImpl</text>
+    <line x1="0" y1="25" x2="280" y2="25" stroke="#27ae60" stroke-width="1"/>
+    
+    <!-- Fields -->
+    <text x="10" y="45" class="field">- tokenManager: TokenManager</text>
+    <text x="10" y="60" class="field">- rateLimiter: RateLimiter</text>
+    <text x="10" y="75" class="field">- retryEngine: RetryEngine</text>
+    <text x="10" y="90" class="field">- metricsCollector: MetricsCollector</text>
+    <text x="10" y="105" class="field">- messageStore: MessageStore</text>
+    <text x="10" y="120" class="field">- metaApiClient: MetaApiClient</text>
+    
+    <line x1="0" y1="130" x2="280" y2="130" stroke="#27ae60" stroke-width="1"/>
+    
+    <!-- Methods -->
+    <text x="10" y="150" class="method">+ processMessage(...): ProcessResult</text>
+    <text x="10" y="165" class="method">+ processBatch(...): BatchResult</text>
+    <text x="10" y="180" class="method">- validateMessage(...): boolean</text>
+    <text x="10" y="195" class="method">- sendToMetaApi(...): boolean</text>
+  </g>
+  
+  <!-- Implements arrows -->
+  <path d="M 350 120 Q 600 100 850 180" class="implements-arrow"/>
+  <text x="580" y="85" class="interface-text" font-size="10">implements</text>
+  
+  <!-- Dependencies arrows -->
+  <path d="M 770 120 L 850 160" class="arrow"/>
+  <path d="M 350 320 Q 600 300 850 200" class="arrow"/>
+  <path d="M 770 320 L 850 220" class="arrow"/>
+  <path d="M 350 520 Q 600 400 850 240" class="arrow"/>
+  <path d="M 770 520 Q 800 400 850 260" class="arrow"/>
+  
+  <!-- Legend -->
+  <g transform="translate(850, 350)">
+    <rect width="280" height="80" fill="#f9f9f9" stroke="#ccc" stroke-width="1" rx="5"/>
+    <text x="140" y="20" text-anchor="middle" font-family="Arial" font-size="12" font-weight="bold">Legend</text>
+    <line x1="10" y1="30" x2="50" y2="30" class="implements-arrow"/>
+    <text x="60" y="35" class="text">implements</text>
+    <line x1="10" y1="50" x2="50" y2="50" class="arrow"/>
+    <text x="60" y="55" class="text">uses/depends on</text>
+    <rect width="15" height="10" x="10" y="60" class="interface-box"/>
+    <text x="35" y="70" class="text">Interface</text>
+    <rect width="15" height="10" x="120" y="60" class="class-box"/>
+    <text x="145" y="70" class="text">Implementation</text>
+  </g>
+  
+</svg>

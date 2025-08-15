@@ -1,0 +1,27 @@
+{
+  "type": "record",
+  "name": "StatusUpdateEvent",
+  "namespace": "com.autodm.avro",
+  "fields": [
+    {
+      "name": "messageId",
+      "type": "string",
+      "doc": "Unique identifier for the message"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "doc": "Status of the message (SENT, DELIVERED, READ, FAILED)"
+    },
+    {
+      "name": "timestamp",
+      "type": "long",
+      "doc": "Timestamp when status was updated (epoch milliseconds)"
+    },
+    {
+      "name": "accountId",
+      "type": "string",
+      "doc": "Account ID associated with the message"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+plugins {
+    id 'java-library'
+}
+
+group = 'com.autodm'
+version = '1.0.0'
+sourceCompatibility = '21'
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    awsSdkVersion = '2.20.26'
+    jacksonVersion = '2.15.2'
+    slf4jVersion = '2.0.7'
+    logbackVersion = '1.4.8'
+    avroVersion = '1.11.1'
+    kafkaVersion = '3.4.0'
+    junitVersion = '5.9.3'
+    mockitoVersion = '5.3.1'
+}
+
+dependencies {
+    // AWS SDK v2
+    api platform("software.amazon.awssdk:bom:${awsSdkVersion}")
+    api 'software.amazon.awssdk:dynamodb'
+    api 'software.amazon.awssdk:dynamodb-enhanced'
+    api 'software.amazon.awssdk:sqs'
+    api 'software.amazon.awssdk:s3'
+    api 'software.amazon.awssdk:ssm'
+    api 'software.amazon.awssdk:apache-client'
+    
+    // Jackson for JSON processing
+    api "com.fasterxml.jackson.core:jackson-databind:${jacksonVersion}"
+    api "com.fasterxml.jackson.core:jackson-annotations:${jacksonVersion}"
+    api "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:${jacksonVersion}"
+    api "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:${jacksonVersion}"
+    
+    // Avro
+    api "org.apache.avro:avro:${avroVersion}"
+    
+    // Kafka
+    api "org.apache.kafka:kafka-clients:${kafkaVersion}"
+    api 'org.apache.kafka:kafka-streams:' + kafkaVersion
+    
+    // Logging
+    api "org.slf4j:slf4j-api:${slf4jVersion}"
+    implementation "ch.qos.logback:logback-classic:${logbackVersion}"
+    
+    // HTTP Client
+    api 'org.apache.httpcomponents.client5:httpclient5:5.2.1'
+    
+    // Validation
+    api 'javax.validation:validation-api:2.0.1.Final'
+    api 'org.hibernate.validator:hibernate-validator:8.0.1.Final'
+    
+    // Utilities
+    api 'org.apache.commons:commons-lang3:3.12.0'
+    api 'commons-codec:commons-codec:1.15'
+    
+    // Test Dependencies
+    testImplementation "org.junit.jupiter:junit-jupiter:${junitVersion}"
+    testImplementation "org.mockito:mockito-core:${mockitoVersion}"
+    testImplementation "org.mockito:mockito-junit-jupiter:${mockitoVersion}"
+}
+
+// Test configuration
+test {
+    useJUnitPlatform()
+    testLogging {
+        events "passed", "skipped", "failed"
+        exceptionFormat "full"
+    }
+}
+
+// Java compiler options
+compileJava {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xlint:unchecked', '-Xlint:deprecation']
+}
+
+compileTestJava {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xlint:unchecked', '-Xlint:deprecation']
+}

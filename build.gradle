@@ -1,0 +1,82 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.autodm'
+version = '1.0.0'
+sourceCompatibility = '21'
+
+// Common configuration for all subprojects
+allprojects {
+    repositories {
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+subprojects {
+    apply plugin: 'java'
+    
+    sourceCompatibility = '21'
+    targetCompatibility = '21'
+    
+    // Common dependencies for all subprojects
+    dependencies {
+        testImplementation 'org.junit.jupiter:junit-jupiter:5.9.3'
+        testImplementation 'org.mockito:mockito-core:5.3.1'
+        testImplementation 'org.mockito:mockito-junit-jupiter:5.3.1'
+    }
+    
+    test {
+        useJUnitPlatform()
+        testLogging {
+            events "passed", "skipped", "failed"
+            exceptionFormat "full"
+        }
+    }
+    
+    compileJava {
+        options.encoding = 'UTF-8'
+        options.compilerArgs += ['-Xlint:unchecked', '-Xlint:deprecation']
+    }
+    
+    compileTestJava {
+        options.encoding = 'UTF-8'
+        options.compilerArgs += ['-Xlint:unchecked', '-Xlint:deprecation']
+    }
+}
+
+// Task to build all Lambda JARs
+task buildAllLambdas {
+    dependsOn ':ingest-dm-lambda:shadowJar'
+    dependsOn ':send-dm-lambda:shadowJar'
+    dependsOn ':status-update-lambda:shadowJar'
+    
+    description = 'Builds all Lambda deployment JARs'
+    group = 'build'
+}
+
+// Task to run all tests
+task testAll {
+    dependsOn subprojects.collect { ":${it.name}:test" }
+    
+    description = 'Runs tests for all subprojects'
+    group = 'verification'
+}
+
+// Task to clean all subprojects
+task cleanAll {
+    dependsOn subprojects.collect { ":${it.name}:clean" }
+    
+    description = 'Cleans all subprojects'
+    group = 'build'
+}
+
+// Default task
+defaultTasks 'buildAllLambdas'
+
+// Gradle wrapper
+wrapper {
+    gradleVersion = '8.5'
+    distributionType = Wrapper.DistributionType.ALL
+}

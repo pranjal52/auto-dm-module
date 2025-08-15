@@ -1,0 +1,6 @@
+rootProject.name = 'auto-dm-module'
+
+include 'common-utilities'
+include 'ingest-dm-lambda'
+include 'send-dm-lambda'
+include 'status-update-lambda'

@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .entity-box { fill: #fdf2e9; stroke: #e67e22; stroke-width: 2; }
+      .enum-box { fill: #eaf2f8; stroke: #3498db; stroke-width: 2; }
+      .value-object-box { fill: #f4f6f6; stroke: #85929e; stroke-width: 2; }
+      .entity-header { fill: #e67e22; color: white; font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; }
+      .enum-header { fill: #3498db; color: white; font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; }
+      .value-object-header { fill: #85929e; color: white; font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; }
+      .text { font-family: 'Courier New', monospace; font-size: 10px; fill: #333; }
+      .field { font-family: 'Courier New', monospace; font-size: 10px; fill: #27ae60; }
+      .pk { font-family: 'Courier New', monospace; font-size: 10px; fill: #e74c3c; font-weight: bold; }
+      .enum-value { font-family: 'Courier New', monospace; font-size: 10px; fill: #2980b9; }
+      .arrow { stroke: #333; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+      .relationship { stroke: #8e44ad; stroke-width: 2; fill: none; }
+    </style>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#333" />
+    </marker>
+  </defs>
+  
+  <!-- Title -->
+  <text x="600" y="25" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold">Auto DM System - Data Models</text>
+  
+  <!-- Message Entity -->
+  <g transform="translate(50, 50)">
+    <rect width="280" height="260" class="entity-box" rx="5"/>
+    <rect width="280" height="22" class="entity-header" rx="5"/>
+    <text x="140" y="16" text-anchor="middle" fill="white" font-family="Arial" font-size="12" font-weight="bold">Message</text>
+    <line x1="0" y1="22" x2="280" y2="22" stroke="#e67e22" stroke-width="1"/>
+    
+    <!-- Fields -->
+    <text x="8" y="40" class="pk">messageId: String (PK)</text>
+    <text x="8" y="55" class="field">accountId: String (GSI-1 PK)</text>
+    <text x="8" y="70" class="field">recipientId: String</text>
+    <text x="8" y="85" class="field">messageText: String</text>
+    <text x="8" y="100" class="field">status: MessageStatus (GSI-2 PK)</text>
+    <text x="8" y="115" class="field">createdAt: Instant (GSI SK)</text>
+    <text x="8" y="130" class="field">updatedAt: Instant</text>
+    <text x="8" y="145" class="field">sentAt: Instant (nullable)</text>
+    <text x="8" y="160" class="field">deliveredAt: Instant (nullable)</text>
+    <text x="8" y="175" class="field">retryCount: int</text>
+    <text x="8" y="190" class="field">lastRetryAt: Instant (nullable)</text>
+    <text x="8" y="205" class="field">failureReason: String (nullable)</text>
+    <text x="8" y="220" class="field">metaMessageId: String (nullable)</text>
+    <text x="8" y="235" class="field">priority: MessagePriority</text>
+    <text x="8" y="250" class="field">ttl: long (TTL)</text>
+  </g>
+  
+  <!-- RateBucket Entity -->
+  <g transform="translate(370, 50)">
+    <rect width="280" height="180" class="entity-box" rx="5"/>
+    <rect width="280" height="22" class="entity-header" rx="5"/>
+    <text x="140" y="16" text-anchor="middle" fill="white" font-family="Arial" font-size="12" font-weight="bold">RateBucket</text>
+    <line x1="0" y1="22" x2="280" y2="22" stroke="#e67e22" stroke-width="1"/>
+    
+    <!-- Fields -->
+    <text x="8" y="40" class="pk">accountId: String (PK)</text>
+    <text x="8" y="55" class="pk">bucketDate: String (SK, YYYY-MM-DD)</text>
+    <text x="8" y="70" class="field">tokensUsed: int</text>
+    <text x="8" y="85" class="field">tokensRemaining: int</text>
+    <text x="8" y="100" class="field">dailyLimit: int</text>
+    <text x="8" y="115" class="field">lastRefillAt: Instant</text>
+    <text x="8" y="130" class="field">lastAccessAt: Instant</text>
+    <text x="8" y="145" class="field">bucketStatus: BucketStatus</text>
+    <text x="8" y="160" class="field">overrideLimit: int (nullable)</text>
+    <text x="8" y="175" class="field">ttl: long (TTL)</text>
+  </g>
+  
+  <!-- Token Entity -->
+  <g transform="translate(690, 50)">
+    <rect width="280" height="200" class="entity-box" rx="5"/>
+    <rect width="280" height="22" class="entity-header" rx="5"/>
+    <text x="140" y="16" text-anchor="middle" fill="white" font-family="Arial" font-size="12" font-weight="bold">Token</text>
+    <line x1="0" y1="22" x2="280" y2="22" stroke="#e67e22" stroke-width="1"/>
+    
+    <!-- Fields -->
+    <text x="8" y="40" class="pk">accountId: String (PK)</text>
+    <text x="8" y="55" class="pk">tokenType: TokenType (SK)</text>
+    <text x="8" y="70" class="field">accessToken: String (encrypted)</text>
+    <text x="8" y="85" class="field">refreshToken: String (encrypted, nullable)</text>
+    <text x="8" y="100" class="field">expiresAt: Instant (GSI-1 SK)</text>
+    <text x="8" y="115" class="field">issuedAt: Instant</text>
+    <text x="8" y="130" class="field">lastUsedAt: Instant</text>
+    <text x="8" y="145" class="field">status: TokenStatus (GSI-1 PK)</text>
+    <text x="8" y="160" class="field">scopes: Set&lt;String&gt;</text>
+    <text x="8" y="175" class="field">refreshCount: int</text>
+    <text x="8" y="190" class="field">metadata: Map&lt;String, String&gt;</text>
+  </g>
+  
+  <!-- MessageStatus Enum -->
+  <g transform="translate(50, 350)">
+    <rect width="180" height="140" class="enum-box" rx="5"/>
+    <rect width="180" height="22" class="enum-header" rx="5"/>
+    <text x="90" y="16" text-anchor="middle" fill="white" font-family="Arial" font-size="12" font-weight="bold">MessageStatus</text>
+    <line x1="0" y1="22" x2="180" y2="22" stroke="#3498db" stroke-width="1"/>
+    
+    <!-- Enum Values -->
+    <text x="8" y="40" class="enum-value">PENDING</text>
+    <text x="8" y="55" class="enum-value">PROCESSING</text>
+    <text x="8" y="70" class="enum-value">SENT</text>
+    <text x="8" y="85" class="enum-value">DELIVERED</text>
+    <text x="8" y="100" class="enum-value">FAILED</text>
+    <text x="8" y="115" class="enum-value">RETRY_SCHEDULED</text>
+    <text x="8" y="130" class="enum-value">EXPIRED</text>
+  </g>
+  
+  <!-- MessagePriority Enum -->
+  <g transform="translate(260, 350)">
+    <rect width="150" height="80" class="enum-box" rx="5"/>
+    <rect width="150" height="22" class="enum-header" rx="5"/>
+    <text x="75" y="16" text-anchor="middle" fill="white" font-family="Arial" font-size="12" font-weight="bold">MessagePriority</text>
+    <line x1="0" y1="22" x2="150" y2="22" stroke="#3498db" stroke-width="1"/>
+    
+    <!-- Enum Values -->
+    <text x="8" y="40" class="enum-value">HIGH</text>
+    <text x="8" y="55" class="enum-value">NORMAL</text>
+    <text x="8" y="70" class="enum-value">LOW</text>
+  </g>
+  
+  <!-- BucketStatus Enum -->
+  <g transform="translate(440, 350)">
+    <rect width="150" height="100" class="enum-box" rx="5"/>
+    <rect width="150" height="22" class="enum-header" rx="5"/>
+    <text x="75" y="16" text-anchor="middle" fill="white" font-family="Arial" font-size="12" font-weight="bold">BucketStatus</text>
+    <line x1="0" y1="22" x2="150" y2="22" stroke="#3498db" stroke-width="1"/>
+    
+    <!-- Enum Values -->
+    <text x="8" y="40" class="enum-value">ACTIVE</text>
+    <text x="8" y="55" class="enum-value">EXHAUSTED</text>
+    <text x="8" y="70" class="enum-value">SUSPENDED</text>
+    <text x="8" y="85" class="enum-value">EXPIRED</text>
+  </g>
+  
+  <!-- TokenType Enum -->
+  <g transform="translate(620, 350)">
+    <rect width="180" height="80" class="enum-box" rx="5"/>
+    <rect width="180" height="22" class="enum-header" rx="5"/>
+    <text x="90" y="16" text-anchor="middle" fill="white" font-family="Arial" font-size="12" font-weight="bold">TokenType</text>
+    <line x1="0" y1="22" x2="180" y2="22" stroke="#3498db" stroke-width="1"/>
+    
+    <!-- Enum Values -->
+    <text x="8" y="40" class="enum-value">PAGE_ACCESS_TOKEN</text>
+    <text x="8" y="55" class="enum-value">USER_ACCESS_TOKEN</text>
+    <text x="8" y="70" class="enum-value">APP_ACCESS_TOKEN</text>
+  </g>
+  
+  <!-- TokenStatus Enum -->
+  <g transform="translate(830, 350)">
+    <rect width="150" height="120" class="enum-box" rx="5"/>
+    <rect width="150" height="22" class="enum-header" rx="5"/>
+    <text x="75" y="16" text-anchor="middle" fill="white" font-family="Arial" font-size="12" font-weight="bold">TokenStatus</text>
+    <line x1="0" y1="22" x2="150" y2="22" stroke="#3498db" stroke-width="1"/>
+    
+    <!-- Enum Values -->
+    <text x="8" y="40" class="enum-value">ACTIVE</text>
+    <text x="8" y="55" class="enum-value">EXPIRED</text>
+    <text x="8" y="70" class="enum-value">REVOKED</text>
+    <text x="8" y="85" class="enum-value">SUSPENDED</text>
+    <text x="8" y="100" class="enum-value">REFRESH_REQUIRED</text>
+  </g>
+  
+  <!-- Value Objects -->
+  <g transform="translate(50, 520)">
+    <rect width="200" height="120" class="value-object-box" rx="5"/>
+    <rect width="200" height="22" class="value-object-header" rx="5"/>
+    <text x="100" y="16" text-anchor="middle" fill="white" font-family="Arial" font-size="12" font-weight="bold">RateLimitResult</text>
+    <line x1="0" y1="22" x2="200" y2="22" stroke="#85929e" stroke-width="1"/>
+    
+    <!-- Fields -->
+    <text x="8" y="40" class="field">allowed: boolean</text>
+    <text x="8" y="55" class="field">tokensRemaining: int</text>
+    <text x="8" y="70" class="field">resetTime: Instant</text>
+    <text x="8" y="85" class="field">retryAfterSeconds: long</text>
+    <text x="8" y="100" class="field">limitType: LimitType</text>
+  </g>
+  
+  <g transform="translate(280, 520)">
+    <rect width="200" height="120" class="value-object-box" rx="5"/>
+    <rect width="200" height="22" class="value-object-header" rx="5"/>
+    <text x="100" y="16" text-anchor="middle" fill="white" font-family="Arial" font-size="12" font-weight="bold">TokenMetadata</text>
+    <line x1="0" y1="22" x2="200" y2="22" stroke="#85929e" stroke-width="1"/>
+    
+    <!-- Fields -->
+    <text x="8" y="40" class="field">tokenId: String</text>
+    <text x="8" y="55" class="field">expiresAt: Instant</text>
+    <text x="8" y="70" class="field">scopes: Set&lt;String&gt;</text>
+    <text x="8" y="85" class="field">lastValidated: Instant</text>
+    <text x="8" y="100" class="field">validationStatus: ValidationStatus</text>
+  </g>
+  
+  <g transform="translate(510, 520)">
+    <rect width="200" height="140" class="value-object-box" rx="5"/>
+    <rect width="200" height="22" class="value-object-header" rx="5"/>
+    <text x="100" y="16" text-anchor="middle" fill="white" font-family="Arial" font-size="12" font-weight="bold">ProcessingEvent</text>
+    <line x1="0" y1="22" x2="200" y2="22" stroke="#85929e" stroke-width="1"/>
+    
+    <!-- Fields -->
+    <text x="8" y="40" class="field">eventId: String</text>
+    <text x="8" y="55" class="field">eventType: EventType</text>
+    <text x="8" y="70" class="field">timestamp: Instant</text>
+    <text x="8" y="85" class="field">messageId: String</text>
+    <text x="8" y="100" class="field">accountId: String</text>
+    <text x="8" y="115" class="field">status: ProcessingStatus</text>
+    <text x="8" y="130" class="field">metadata: Map&lt;String, Object&gt;</text>
+  </g>
+  
+  <g transform="translate(740, 520)">
+    <rect width="200" height="140" class="value-object-box" rx="5"/>
+    <rect width="200" height="22" class="value-object-header" rx="5"/>
+    <text x="100" y="16" text-anchor="middle" fill="white" font-family="Arial" font-size="12" font-weight="bold">LogEntry</text>
+    <line x1="0" y1="22" x2="200" y2="22" stroke="#85929e" stroke-width="1"/>
+    
+    <!-- Fields -->
+    <text x="8" y="40" class="field">logId: String</text>
+    <text x="8" y="55" class="field">timestamp: Instant</text>
+    <text x="8" y="70" class="field">level: LogLevel</text>
+    <text x="8" y="85" class="field">component: String</text>
+    <text x="8" y="100" class="field">message: String</text>
+    <text x="8" y="115" class="field">correlationId: String</text>
+    <text x="8" y="130" class="field">context: Map&lt;String, Object&gt;</text>
+  </g>
+  
+  <!-- Relationship arrows -->
+  <path d="M 190 310 L 140 350" class="relationship"/>
+  <text x="155" y="335" class="text" font-size="9">uses</text>
+  
+  <path d="M 190 310 L 335 350" class="relationship"/>
+  <text x="250" y="335" class="text" font-size="9">uses</text>
+  
+  <path d="M 510 230 L 515 350" class="relationship"/>
+  <text x="500" y="295" class="text" font-size="9">uses</text>
+  
+  <path d="M 830 250 L 705 350" class="relationship"/>
+  <text x="750" y="305" class="text" font-size="9">uses</text>
+  
+  <path d="M 830 250 L 905 350" class="relationship"/>
+  <text x="850" y="305" class="text" font-size="9">uses</text>
+  
+  <!-- Legend -->
+  <g transform="translate(970, 520)">
+    <rect width="200" height="140" fill="#f9f9f9" stroke="#ccc" stroke-width="1" rx="5"/>
+    <text x="100" y="18" text-anchor="middle" font-family="Arial" font-size="12" font-weight="bold">Legend</text>
+    
+    <rect width="15" height="10" x="10" y="30" class="entity-box"/>
+    <text x="35" y="39" class="text">Entity (DynamoDB)</text>
+    
+    <rect width="15" height="10" x="10" y="50" class="enum-box"/>
+    <text x="35" y="59" class="text">Enumeration</text>
+    
+    <rect width="15" height="10" x="10" y="70" class="value-object-box"/>
+    <text x="35" y="79" class="text">Value Object</text>
+    
+    <text x="10" y="99" class="pk">PK = Partition Key</text>
+    <text x="10" y="113" class="pk">SK = Sort Key</text>
+    <text x="10" y="127" class="field">GSI = Global Secondary Index</text>
+  </g>
+  
+</svg>
